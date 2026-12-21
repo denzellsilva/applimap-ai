@@ -61,40 +61,6 @@ function buildMessages(jobDescription: string, resume: ResumeInput) {
   return [{ role: "user" as const, content }];
 }
 
-function analyzeWithFallback(jobDescription: string, resume: ResumeInput) {
-  const instructions =
-    "You are an expert technical recruiter and resume strategist. Compare the candidate resume against the job description and return accurate, grounded insights.";
-  const messages = buildMessages(jobDescription, resume);
-
-  try {
-    const result = streamText({
-      model: google(PRIMARY_MODEL),
-      // schema: jobAnalysisSchema,
-      output: Output.object({ schema: jobAnalysisSchema }),
-      instructions,
-      messages,
-    });
-    // return { data: output, modelUsed: PRIMARY_MODEL, fellBack: false };
-  } catch (error) {
-    if (!isRateLimitOrTransientError(error)) {
-      throw error;
-    }
-
-    const fallbackResult = streamText({
-      model: google(FALLBACK_MODEL),
-      // schema: jobAnalysisSchema,
-      output: Output.object({ schema: jobAnalysisSchema }),
-      instructions,
-      messages,
-    });
-    // return {
-    //   data: fallbackResult.object,
-    //   modelUsed: FALLBACK_MODEL,
-    //   fellBack: true,
-    // };
-  }
-}
-
 export async function POST(req: NextRequest) {
   try {
     const formData = await req.formData();
@@ -115,12 +81,6 @@ export async function POST(req: NextRequest) {
 
     const { jobDescription, resumeFile } = validation.data;
     const resumeInput = await buildResumeInput(resumeFile);
-
-    // const { data, modelUsed, fellBack } = await analyzeWithFallback(
-    //   jobDescription.trim(),
-    //   resumeInput,
-    // );
-
     const instructions =
       "You are an expert technical recruiter and resume strategist. Compare the candidate resume against the job description and return accurate, grounded insights.";
     const messages = buildMessages(jobDescription, resumeInput);
@@ -152,11 +112,6 @@ export async function POST(req: NextRequest) {
         stream: toTextStream({ stream: fallbackResult.stream }),
       });
     }
-
-    // return Response.json({
-    //   ...data,
-    //   meta: { modelUsed, fellBack, resumeType: resumeInput.kind },
-    // });
   } catch (error) {
     if (
       error instanceof Error &&
