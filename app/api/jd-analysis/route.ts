@@ -7,8 +7,12 @@ import {
   createTextStreamResponse,
   toTextStream,
 } from "ai";
-import { jobAnalysisSchema } from "@/app/api/jd-analysis/schema";
+import {
+  jdAnalysisRequestSchema,
+  jobAnalysisSchema,
+} from "@/app/api/jd-analysis/schema";
 import { buildResumeInput, ResumeInput } from "@/lib/build-resume-input";
+import { z } from "zod";
 
 const PRIMARY_MODEL = "gemini-3.5-flash-lite";
 const FALLBACK_MODEL = "gemini-3.1-flash-lite";
@@ -94,21 +98,23 @@ function analyzeWithFallback(jobDescription: string, resume: ResumeInput) {
 export async function POST(req: NextRequest) {
   try {
     const formData = await req.formData();
-    const jobDescription = formData.get("jobDescription");
-    const resumeFile = formData.get("resumeFile");
+    const validation = jdAnalysisRequestSchema.safeParse({
+      jobDescription: formData.get("jobDescription"),
+      resumeFile: formData.get("resumeFile"),
+    });
 
-    if (typeof jobDescription !== "string" || !jobDescription.trim()) {
+    if (!validation.success) {
       return Response.json(
-        { error: "Job description is required." },
+        {
+          error: "Invalid job analysis request.",
+          fieldErrors: z.flattenError(validation.error).fieldErrors,
+        },
         { status: 400 },
       );
     }
 
-    const validFile =
-      resumeFile instanceof File && resumeFile.size > 0
-        ? resumeFile
-        : undefined;
-    const resumeInput = await buildResumeInput(validFile);
+    const { jobDescription, resumeFile } = validation.data;
+    const resumeInput = await buildResumeInput(resumeFile);
 
     // const { data, modelUsed, fellBack } = await analyzeWithFallback(
     //   jobDescription.trim(),
