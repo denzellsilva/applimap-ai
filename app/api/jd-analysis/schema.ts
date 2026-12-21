@@ -1,5 +1,19 @@
 import { z } from "zod";
 
+const DOCX_MIME_TYPE =
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+export const jdAnalysisRequestSchema = z.object({
+  jobDescription: z.string().trim().min(1, "Job description is required."),
+  resumeFile: z
+    .file("Resume file is required.")
+    .min(1, "Resume file cannot be empty.")
+    .mime(
+      ["application/pdf", DOCX_MIME_TYPE],
+      "Resume must be a PDF or DOCX file.",
+    ),
+});
+
 export const jobAnalysisSchema = z.object({
   matchScore: z
     .number()

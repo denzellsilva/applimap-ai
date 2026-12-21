@@ -1,7 +1,7 @@
 "use client";
 
 import { useObject } from "@ai-sdk/react";
-import { useRef, type FormEvent } from "react";
+import { useRef, type SubmitEvent } from "react";
 import { jobAnalysisSchema } from "@/app/api/jd-analysis/schema";
 
 export default function Page() {
@@ -26,7 +26,7 @@ export default function Page() {
     },
   });
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     formDataRef.current = new FormData(event.currentTarget);
     void submit({});
@@ -41,12 +41,13 @@ export default function Page() {
           <textarea id="jobDescription" name="jobDescription" required />
         </div>
         <div>
-          <label htmlFor="resumeFile">Resume (optional)</label>
+          <label htmlFor="resumeFile">Resume *</label>
           <input
             id="resumeFile"
             name="resumeFile"
             type="file"
             accept=".pdf,.docx"
+            required
           />
         </div>
         <button type="submit" disabled={isLoading}>
