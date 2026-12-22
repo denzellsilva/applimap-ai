@@ -1,3 +1,9 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Dashboard",
+};
+
 export const iframeHeight = "800px";
 
 export const description = "A sidebar with a header and a search form.";

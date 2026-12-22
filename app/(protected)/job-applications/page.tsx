@@ -3,6 +3,11 @@ import { Kanban } from "@/ui/components/job-applications/kanban";
 import { Suspense } from "react";
 import { KanbanSkeleton } from "@/ui/components/job-applications/kanban-skeleton";
 import { KanbanActionProvider } from "@/ui/components/job-applications/job-application-context";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Job Applications",
+};
 
 export default function Page() {
   return (

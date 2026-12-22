@@ -11,7 +11,6 @@ import {
   CardTitle,
 } from "@/ui/components/card";
 import { Input } from "@/ui/components/input";
-import { Label } from "@/ui/components/label";
 import { LabelSeparator } from "@/ui/components/labelSeparator";
 import { AuthForm, AuthProvider } from "@/ui/components/login/authForm";
 import { Mail } from "lucide-react";
@@ -20,6 +19,11 @@ import { GitHub } from "@/ui/components/login/github";
 import { useState } from "react";
 import { Spinner } from "@/ui/components/spinner";
 import { Field, FieldError, FieldLabel } from "@/ui/components/field";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Login",
+};
 
 interface OAuthButtonConfig {
   provider: Exclude<AuthProvider, "resend">;
