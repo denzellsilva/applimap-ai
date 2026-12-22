@@ -91,6 +91,9 @@ export async function POST(req: NextRequest) {
         output: Output.object({ schema: jobAnalysisSchema }),
         instructions,
         messages,
+        onError({ error }) {
+          console.error("JD analysis request failed:", error);
+        },
       });
 
       return createTextStreamResponse({
@@ -106,6 +109,12 @@ export async function POST(req: NextRequest) {
         output: Output.object({ schema: jobAnalysisSchema }),
         instructions,
         messages,
+        onError({ error }) {
+          console.error(
+            "JD analysis request with fallback model failed:",
+            error,
+          );
+        },
       });
 
       return createTextStreamResponse({

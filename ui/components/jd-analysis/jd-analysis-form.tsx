@@ -1,7 +1,7 @@
 "use client";
 
 import { useObject } from "@ai-sdk/react";
-import { useEffect, useRef, type SubmitEvent } from "react";
+import { useRef, type SubmitEvent } from "react";
 import { jobAnalysisSchema } from "@/app/api/jd-analysis/schema";
 import { toast } from "sonner";
 import {
@@ -20,7 +20,7 @@ import { MatchScore } from "@/ui/components/job-applications/match-score";
 
 export function JDAnalysisForm() {
   const formDataRef = useRef<FormData | null>(null);
-  const { object, submit, isLoading, error } = useObject({
+  const { object, submit, isLoading } = useObject({
     api: "/api/jd-analysis",
     schema: jobAnalysisSchema,
     fetch: async () => {
@@ -34,14 +34,12 @@ export function JDAnalysisForm() {
         body: formData,
       });
     },
+    onError() {
+      toast.error("Something went wrong. Try again later.", {
+        position: "top-center",
+      });
+    },
   });
-
-  useEffect(() => {
-    if (error) {
-      const errorJSON = JSON.parse(error.message);
-      toast.error(errorJSON.error, { position: "top-center" });
-    }
-  }, [error]);
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
