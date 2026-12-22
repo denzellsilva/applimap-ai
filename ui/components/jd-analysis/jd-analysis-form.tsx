@@ -23,18 +23,14 @@ export function JDAnalysisForm() {
   const { object, submit, isLoading, error } = useObject({
     api: "/api/jd-analysis",
     schema: jobAnalysisSchema,
-    fetch: async (input, init) => {
+    fetch: async () => {
       const formData = formDataRef.current;
       if (!formData) {
         throw new Error("Form data is missing.");
       }
 
-      const headers = new Headers(init?.headers);
-      headers.delete("Content-Type");
-
-      return fetch(input, {
-        ...init,
-        headers,
+      return fetch("/api/jd-analysis", {
+        method: "POST",
         body: formData,
       });
     },
@@ -50,7 +46,7 @@ export function JDAnalysisForm() {
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     formDataRef.current = new FormData(event.currentTarget);
-    void submit({});
+    submit({});
   }
 
   return (
