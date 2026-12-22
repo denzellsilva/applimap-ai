@@ -42,7 +42,8 @@ export default function Page() {
 
   useEffect(() => {
     if (error) {
-      toast.error(error.message);
+      const errorJSON = JSON.parse(error.message);
+      toast.error(errorJSON.error, { position: "top-center" });
     }
   }, [error]);
 
@@ -62,7 +63,7 @@ export default function Page() {
         </p>
       </header>
 
-      <div className="grid items-start gap-6 lg:grid-cols-2">
+      <div className="grid items-start gap-6 pb-4 lg:grid-cols-2">
         <section className="bg-card rounded-xl border p-6 shadow-sm">
           <div className="mb-6 space-y-1">
             <h2 className="text-lg font-semibold">Add your details</h2>
