@@ -48,7 +48,7 @@ export function JDAnalysisForm() {
   }
 
   return (
-    <div className="grid items-start gap-6 pb-4 lg:grid-cols-2">
+    <div className="grid items-start gap-5 pb-4 lg:grid-cols-2">
       <section className="bg-card rounded-xl border p-6 shadow-sm">
         <div className="mb-6 space-y-1">
           <h2 className="text-lg font-semibold">Add your details</h2>

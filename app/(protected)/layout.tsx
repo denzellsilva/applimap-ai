@@ -27,7 +27,9 @@ export default async function Layout({
           <div className="flex flex-1">
             <AppSidebar />
             <SidebarInset className="min-w-0">
-              <main className="flex-1 px-10 pt-10">{children}</main>
+              <main className="flex flex-1 flex-col gap-4 px-10 pt-10">
+                {children}
+              </main>
             </SidebarInset>
           </div>
         </SidebarProvider>
