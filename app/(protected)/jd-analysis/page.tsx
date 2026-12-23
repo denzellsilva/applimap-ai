@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <header className="mb-5">
+      <header>
         <h1 className="text-2xl font-semibold">Job description analysis</h1>
         <p className="my-0.5 text-gray-800">
           Compare a resume with a job description to uncover the strongest

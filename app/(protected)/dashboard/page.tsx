@@ -18,7 +18,7 @@ export default async function Page() {
 
   return (
     <>
-      <header className="mb-5">
+      <header>
         <h1 className="text-2xl font-semibold">Hello, {session.user.name}!</h1>
         <p className="my-0.5 text-gray-800">
           Here’s a summary of the activities relevant to you.
