@@ -1,4 +1,6 @@
+import { auth } from "@/auth";
 import type { Metadata } from "next";
+import { KPICardsWrapper } from "@/ui/components/dashboard/kpi-cards-wrapper";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -8,15 +10,21 @@ export const iframeHeight = "800px";
 
 export const description = "A sidebar with a header and a search form.";
 
-export default function Page() {
+export default async function Page() {
+  const session = await auth();
+  if (!session?.user?.name) {
+    throw new Error("Unauthorized");
+  }
+
   return (
-    <div className="flex flex-1 flex-col gap-4 p-4">
-      <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-        <div className="bg-muted/50 aspect-video rounded-xl" />
-        <div className="bg-muted/50 aspect-video rounded-xl" />
-        <div className="bg-muted/50 aspect-video rounded-xl" />
-      </div>
-      <div className="bg-muted/50 min-h-screen flex-1 rounded-xl" />
-    </div>
+    <>
+      <header className="mb-5">
+        <h1 className="text-2xl font-semibold">Hello, {session.user.name}!</h1>
+        <p className="my-0.5 text-gray-800">
+          Here’s a summary of the activities relevant to you.
+        </p>
+      </header>
+      <KPICardsWrapper />
+    </>
   );
 }
