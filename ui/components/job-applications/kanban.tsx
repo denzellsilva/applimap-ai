@@ -44,13 +44,15 @@ export async function Kanban() {
             <JobCard key={job.id} {...job} />
           ))}
 
-          <Card className="text-muted-foreground flex min-h-[100px] cursor-pointer items-center justify-center border-2 border-dashed border-black/10 bg-transparent p-6 text-center shadow-none transition-colors hover:border-black/20 hover:bg-black/5">
-            <span className="text-sm">
-              Drop jobs here
-              <br />
-              or click + to add a new job
-            </span>
-          </Card>
+          {applicationsInColumn.length === 0 && (
+            <Card className="text-muted-foreground flex min-h-[100px] items-center justify-center border-2 border-dashed border-black/10 bg-transparent p-6 text-center shadow-none">
+              <span className="text-sm">
+                Move jobs here
+                <br />
+                or add a new job
+              </span>
+            </Card>
+          )}
         </CardContent>
       </Card>
     );
