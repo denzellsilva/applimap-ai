@@ -9,9 +9,6 @@ export default async function Layout({
   children: React.ReactNode;
 }) {
   const session = await auth();
-  const user = session?.user;
-
-  if (!user) return null;
 
   return (
     <>
@@ -19,9 +16,9 @@ export default async function Layout({
         <SidebarProvider className="flex flex-col">
           <SiteHeader
             user={{
-              name: user.name ?? "User",
-              email: user.email ?? "",
-              image: user.image ?? null,
+              name: session?.user?.name ?? "User",
+              email: session?.user?.email ?? "",
+              image: session?.user?.image ?? null,
             }}
           />
           <div className="flex flex-1">
