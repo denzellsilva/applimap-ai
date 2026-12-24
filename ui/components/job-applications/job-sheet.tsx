@@ -1,6 +1,7 @@
 "use client";
 
 import { BriefcasePlus } from "lucide-react";
+import dynamic from "next/dynamic";
 import {
   Sheet,
   SheetContent,
@@ -14,7 +15,12 @@ import {
   useKanbanAction,
   useKanbanActionDispatch,
 } from "@/ui/components/job-applications/job-application-context";
-import { JobFields } from "./job-fields";
+import { JobFieldsSkeleton } from "./job-fields-skeleton";
+
+const JobFields = dynamic(
+  () => import("./job-fields").then((module) => module.JobFields),
+  { loading: () => <JobFieldsSkeleton /> },
+);
 
 export function JobSheet() {
   const kanbanAction = useKanbanAction();
@@ -49,10 +55,12 @@ export function JobSheet() {
           </SheetDescription>
         </SheetHeader>
 
-        <JobFields
-          key={`${kanbanAction.formKey}-${kanbanAction.selectedJob ?? "new"}`}
-          id={kanbanAction.selectedJob}
-        />
+        {kanbanAction.openSheet && (
+          <JobFields
+            key={`${kanbanAction.formKey}-${kanbanAction.selectedJob ?? "new"}`}
+            id={kanbanAction.selectedJob}
+          />
+        )}
       </SheetContent>
     </Sheet>
   );
