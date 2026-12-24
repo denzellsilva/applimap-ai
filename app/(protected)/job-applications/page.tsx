@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <KanbanActionProvider>
-      <div className="flex h-[calc(100svh-36px-8px-40px-16px)] flex-col gap-3">
+      <div className="flex h-[calc(100svh-36px-8px-24px-24px)] flex-col gap-3">
         <header>
           <h1 className="text-2xl font-semibold">Job Applications</h1>
           <div className="flex items-center justify-between">
