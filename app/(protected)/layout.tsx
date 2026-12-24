@@ -1,4 +1,4 @@
-import { auth } from "@/auth";
+import { getAuthSession } from "@/lib/session";
 import { AppSidebar } from "@/ui/components/sidebar/app-sidebar";
 import { SiteHeader } from "@/ui/components/sidebar/site-header";
 import { SidebarInset, SidebarProvider } from "@/ui/components/sidebar";
@@ -8,7 +8,7 @@ export default async function Layout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await auth();
+  const session = await getAuthSession();
   const user = session?.user;
 
   if (!user) return null;
