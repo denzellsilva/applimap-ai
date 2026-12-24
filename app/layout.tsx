@@ -4,6 +4,7 @@ import "@/ui/globals.css";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/ui/components/sonner";
 import { TooltipProvider } from "@/ui/components/tooltip";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: {
@@ -28,6 +29,7 @@ export default function RootLayout({
         <TooltipProvider>
           <Toaster />
           {children}
+          <Analytics />
         </TooltipProvider>
       </body>
     </html>
