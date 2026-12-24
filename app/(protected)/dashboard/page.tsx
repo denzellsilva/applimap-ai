@@ -1,4 +1,4 @@
-import { getAuthSession } from "@/lib/session";
+import { auth } from "@/auth";
 import type { Metadata } from "next";
 import { KPICardsWrapper } from "@/ui/components/dashboard/kpi-cards-wrapper";
 
@@ -11,7 +11,7 @@ export const iframeHeight = "800px";
 export const description = "A sidebar with a header and a search form.";
 
 export default async function Page() {
-  const session = await getAuthSession();
+  const session = await auth();
   if (!session?.user?.name) {
     throw new Error("Unauthorized");
   }
