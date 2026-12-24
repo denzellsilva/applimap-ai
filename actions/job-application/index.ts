@@ -17,6 +17,13 @@ export async function getJobApplications() {
       orderBy: {
         position: "asc",
       },
+      select: {
+        id: true,
+        title: true,
+        companyName: true,
+        location: true,
+        status: true,
+      },
     });
 
     const groupedJobApplications = Object.groupBy(
