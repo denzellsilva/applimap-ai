@@ -55,9 +55,37 @@ export async function updateJobApplication(
     const existingApp = await prisma.jobApplication.findUnique({
       where: { id },
     });
+    const newPosition = await getNextPosition(session.user.id, status);
 
-    if (existingApp && existingApp.status !== status) {
-      const newPosition = await getNextPosition(session.user.id, status);
+    // If the status changes from "WISH_LIST" to another status, or vice versa, we the existing application and create a new application.
+    // This ensures we track applications submitted per week using the createdAt column except for rows with the status "WISH_LIST".
+    if (
+      (existingApp &&
+        existingApp.status === "WISH_LIST" &&
+        status !== "WISH_LIST") ||
+      (existingApp &&
+        existingApp.status !== "WISH_LIST" &&
+        status === "WISH_LIST")
+    ) {
+      await prisma.$transaction([
+        prisma.jobApplication.delete({
+          where: { id: existingApp.id },
+        }),
+        prisma.jobApplication.create({
+          data: {
+            title,
+            companyName,
+            status,
+            location,
+            description,
+            salaryRange,
+            url,
+            userId: session.user.id,
+            position: newPosition,
+          },
+        }),
+      ]);
+    } else if (existingApp && existingApp.status !== status) {
       await prisma.jobApplication.update({
         where: { id },
         data: {
